@@ -232,12 +232,18 @@ SSH=$HOME/openssl
 pyenv install -v 3.7.2
 ```
 
-
 * On FreeBSD 10-RELEASE and 11-CURRENT, you may need to recompile ``security/openssl`` without SSLv2 support. (See [#464](https://github.com/yyuu/pyenv/issues/464#issuecomment-152821922)).
 
 * On Debian stretch (and Ubuntu bionic), libssl-dev is OpenSSL 1.1.x, but support for that was only added in Python 2.7.13, 3.5.3 and 3.6.0.  To install earlier versions, you need to replace `libssl-dev` with `libssl1.0-dev`.  This is being tracked in https://github.com/pyenv/pyenv/issues/945.
 
 * On Debian Jessie, you can use backports to install OpenSSL 1.0.2: `sudo apt -t jessie-backports install openssl`
+
+* If all else failed, try (tracked by https://github.com/pyenv/pyenv/issues/1721): 
+```sh
+brew install libffi
+cd /usr/local/opt/libffi/lib
+ln -s libffi.7.dylib libffi.6.dylib
+```
 
 ## python-build: definition not found
 
